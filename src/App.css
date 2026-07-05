@@ -1,0 +1,13 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #f8fcd8 0%,
+        #e9f5c9 25%,
+        #d5edcf 55%,
+        #bce2d6 80%,
+        #a5d8d8 100%
+    );
+}

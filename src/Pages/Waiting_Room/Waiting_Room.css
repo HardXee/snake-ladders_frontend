@@ -1,0 +1,247 @@
+.waiting-room {
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+.waiting-room h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: #333;
+}
+
+/* Host */
+
+.host-card {
+    background: linear-gradient(135deg, #f8fafc, #eef2ff);
+    border: 2px solid #dbeafe;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.host-card h2 {
+    margin: 0;
+    color: #2563eb;
+}
+
+.host-name {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.host-status {
+    color: #666;
+}
+
+/* Players */
+
+.players-section {
+    margin-top: 25px;
+}
+
+.players-section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.player-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    transition: 0.2s;
+}
+
+.player:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+}
+
+.player-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.player-color {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.empty {
+    justify-content: center;
+    color: #999;
+    font-style: italic;
+}
+
+/* Start Button */
+
+.start-btn {
+    margin-top: 30px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.start-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Countdown */
+
+.countdown-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.countdown-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.countdown-circle {
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    font-weight: bold;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ========================= */
+/* Tablet */
+/* ========================= */
+
+@media (max-width: 768px) {
+    .waiting-room {
+        width: 95%;
+        padding: 25px;
+        margin: 25px auto;
+    }
+
+    .waiting-room h1 {
+        font-size: 30px;
+    }
+
+    .host-name {
+        font-size: 24px;
+    }
+
+    .player-list {
+        grid-template-columns: 1fr;
+    }
+
+    .countdown-circle {
+        width: 100px;
+        height: 100px;
+        font-size: 46px;
+    }
+}
+
+/* ========================= */
+/* Mobile */
+/* ========================= */
+
+@media (max-width: 480px) {
+    .waiting-room {
+        width: 95%;
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .waiting-room h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .host-card {
+        padding: 15px;
+    }
+
+    .host-name {
+        font-size: 20px;
+    }
+
+    .host-status,
+    .player-name {
+        font-size: 14px;
+    }
+
+    .players-section h3 {
+        font-size: 18px;
+    }
+
+    .player {
+        padding: 12px;
+    }
+
+    .player-color {
+        width: 18px;
+        height: 18px;
+    }
+
+    .start-btn {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .countdown-title {
+        font-size: 18px;
+    }
+
+    .countdown-circle {
+        width: 80px;
+        height: 80px;
+        font-size: 36px;
+    }
+}

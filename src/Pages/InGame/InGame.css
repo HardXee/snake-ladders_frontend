@@ -1,0 +1,260 @@
+/* ---------- Main ---------- */
+
+.board-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* Changed from fixed 100vh to allow scrolling on small devices */
+
+    display: flex;
+    flex-direction: column; /* Stacks on mobile */
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Switch to side-by-side layout on laptops and tablets */
+@media (min-width: 900px) {
+    .board-wrapper {
+        flex-direction: row;
+        gap: 50px;
+    }
+}
+
+/* ---------- Board ---------- */
+
+.Dice_gif {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    /* Responsive sizing for the dice */
+    width: clamp(80px, 15vw, 150px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.Game_container {
+    width: 100%;
+    max-width: 80vh; /* Prevents the board from getting too large on wide screens */
+    aspect-ratio: 1 / 1; /* Keeps the board a perfect square automatically */
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+
+    background: white;
+    border: clamp(4px, 1vw, 8px) solid #1f2937;
+    border-radius: clamp(10px, 2vw, 20px);
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.game_bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 300;
+}
+
+.cell {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    position: relative;
+    transition: 0.2s;
+}
+
+.cell:nth-child(odd) {
+    background: #fde68a;
+}
+
+.cell:nth-child(even) {
+    background: #fef3c7;
+}
+
+/* Scales text dynamically based on cell size */
+.cell p {
+    margin: 4px;
+    font-size: clamp(8px, 2.5cqw, 14px);
+    font-weight: 700;
+    color: #374151;
+}
+/*
+.snake1 {
+    position: absolute;
+    width: 25%;
+    height: 70%;
+    z-index: 500;
+    left: 25%;
+    top: -10%;
+    transform: rotate(-30deg);
+}
+.snake2 {
+    position: absolute;
+    width: 15%;
+    height: 35%;
+    z-index: 500;
+    left: 61%;
+    top: -5%;
+    transform: rotate(-35deg);
+}
+
+.snake3 {
+    position: absolute;
+    z-index: 500;
+    width: 15%;
+    height: 80%;
+    top: -8%;
+    left: 65%;
+    transform: rotate(35deg);
+}
+
+/* ---------- Responsive Tokens ---------- */
+
+/* Tokens now scale with the cell size instead of fixed pixels */
+.red,
+.blue,
+.green,
+.yellow {
+    width: 35%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 1px solid #111;
+    position: absolute;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    z-index: 500;
+}
+
+.red {
+    background-color: #e53935; /* Improved colors */
+    bottom: 10%;
+    right: 10%;
+}
+
+.blue {
+    background-color: #1976d2;
+    bottom: 10%;
+    left: 10%;
+}
+
+.green {
+    background-color: #00a651;
+    top: 10%;
+    right: 10%;
+}
+
+.yellow {
+    background-color: #f9a825;
+    top: 10%;
+    left: 10%;
+}
+
+/* ---------- Players ---------- */
+
+.users_tile {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 600px; /* Constrain on desktop so it forms a neat grid */
+}
+
+/* ---------- Player Card ---------- */
+
+.User {
+    flex: 1 1 calc(50% - 15px); /* Two columns on mobile */
+    min-width: 140px;
+    max-width: 250px;
+    height: 50px;
+
+    background: white;
+    border-radius: 16px;
+
+    padding: 10px 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: 0.25s;
+    box-sizing: border-box;
+}
+
+/* Stack players in a single row on very tiny screens */
+@media (max-width: 360px) {
+    .User {
+        flex: 1 1 100%;
+    }
+}
+
+.User:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-token {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.player-name {
+    font-weight: 700;
+    color: #1f2937;
+    font-size: clamp(14px, 2vw, 16px);
+}
+
+/* ---------- Dice Button ---------- */
+
+.User button {
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+.User .active_dice {
+    border: 3px solid #fd7f84;
+}
+
+.User button:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.User button:active {
+    transform: scale(0.95);
+}
